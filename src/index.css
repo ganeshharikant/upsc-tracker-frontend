@@ -435,3 +435,48 @@ body {
 .btn-chip.muted {
   color: var(--text-secondary);
 }
+
+.bottom-nav-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.field input[type='number'],
+.field select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  outline: none;
+}
+
+.field input[type='number']:focus,
+.field select:focus {
+  border-color: var(--accent-lime-deep);
+  box-shadow: 0 0 0 3px rgba(180, 240, 46, 0.45);
+}
+
+.timer-display {
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+.timer-clock {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.timer-actions {
+  display: flex;
+  gap: 10px;
+}

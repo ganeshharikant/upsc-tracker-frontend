@@ -150,3 +150,88 @@ export async function renameSubject(id: number, name: string): Promise<StudySubj
   const data = await parseResponse<{ subject: StudySubject }>(res)
   return data.subject
 }
+
+export interface SlotSession {
+  id: number
+  user_id: number
+  challenge_id: number
+  subject_id: number | null
+  subject_name?: string | null
+  slot_type: 'study' | 'test'
+  title: string | null
+  max_duration_seconds: number
+  status: 'running' | 'paused' | 'completed' | 'auto_closed'
+  started_at: string
+  ended_at: string | null
+  last_seen_at: string
+  paused_seconds: number
+  active_seconds: number
+  remaining_seconds: number
+  questions_attempted: number | null
+}
+
+export async function getActiveSlot(): Promise<SlotSession | null> {
+  const res = await fetch(apiUrl('/api/v1/slots/active'), {
+    credentials: 'include',
+  })
+  const data = await parseResponse<{ slot: SlotSession | null }>(res)
+  return data.slot
+}
+
+export async function startSlot(payload: {
+  slot_type: 'study' | 'test'
+  subject_id?: number
+  title?: string
+  max_duration_seconds: number
+}): Promise<SlotSession> {
+  const res = await fetch(apiUrl('/api/v1/slots'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    body: JSON.stringify(payload),
+  })
+  const data = await parseResponse<{ slot: SlotSession }>(res)
+  return data.slot
+}
+
+export async function pauseSlot(id: number): Promise<SlotSession> {
+  const res = await fetch(apiUrl(`/api/v1/slots/${id}/pause`), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    body: JSON.stringify({ reason: 'manual' }),
+  })
+  const data = await parseResponse<{ slot: SlotSession }>(res)
+  return data.slot
+}
+
+export async function resumeSlot(id: number): Promise<SlotSession> {
+  const res = await fetch(apiUrl(`/api/v1/slots/${id}/resume`), {
+    method: 'POST',
+    credentials: 'include',
+  })
+  const data = await parseResponse<{ slot: SlotSession }>(res)
+  return data.slot
+}
+
+export async function heartbeatSlot(id: number): Promise<SlotSession> {
+  const res = await fetch(apiUrl(`/api/v1/slots/${id}/heartbeat`), {
+    method: 'POST',
+    credentials: 'include',
+  })
+  const data = await parseResponse<{ slot: SlotSession }>(res)
+  return data.slot
+}
+
+export async function stopSlot(id: number, questionsAttempted?: number): Promise<SlotSession> {
+  const res = await fetch(apiUrl(`/api/v1/slots/${id}/stop`), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    body: JSON.stringify(
+      questionsAttempted === undefined ? {} : { questions_attempted: questionsAttempted },
+    ),
+  })
+  const data = await parseResponse<{ slot: SlotSession }>(res)
+  return data.slot
+}

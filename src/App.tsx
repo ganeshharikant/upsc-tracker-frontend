@@ -5,6 +5,7 @@ import { AuthPage } from './pages/AuthPage'
 import { HomePage } from './pages/HomePage'
 import { ProfilePage } from './pages/ProfilePage'
 import { SubjectsPage } from './pages/SubjectsPage'
+import { TimerPage } from './pages/TimerPage'
 import {
   checkHealth,
   fetchCurrentChallenge,
@@ -79,6 +80,8 @@ export function App() {
           <AuthPage onAuthenticated={handleAuthenticated} />
         ) : view === 'home' ? (
           <HomePage user={user} challenge={challenge} />
+        ) : view === 'timer' ? (
+          <TimerPage />
         ) : view === 'subjects' ? (
           <SubjectsPage />
         ) : (

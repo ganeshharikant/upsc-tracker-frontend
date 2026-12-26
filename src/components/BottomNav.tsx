@@ -1,4 +1,4 @@
-export type AppView = 'home' | 'subjects' | 'profile'
+export type AppView = 'home' | 'timer' | 'subjects' | 'profile'
 
 interface BottomNavProps {
   view: AppView
@@ -9,13 +9,20 @@ interface BottomNavProps {
 
 export function BottomNav({ view, busy, onSelectView, onLogout }: BottomNavProps) {
   return (
-    <nav className="bottom-nav bottom-nav-4" aria-label="Primary navigation">
+    <nav className="bottom-nav bottom-nav-5" aria-label="Primary navigation">
       <button
         type="button"
         className={`nav-btn ${view === 'home' ? 'active' : ''}`}
         onClick={() => onSelectView('home')}
       >
         Home
+      </button>
+      <button
+        type="button"
+        className={`nav-btn ${view === 'timer' ? 'active' : ''}`}
+        onClick={() => onSelectView('timer')}
+      >
+        Timer
       </button>
       <button
         type="button"
