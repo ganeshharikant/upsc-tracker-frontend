@@ -587,68 +587,65 @@ select {
     display: none;
   }
 
-  .page-wrap.signed-in .navbar,
-  .page-wrap.signed-in .main-content {
-    padding-left: 96px;
-  }
-
   .icon-rail {
     position: fixed;
-    left: 10px;
+    left: 12px;
     top: 50%;
-    transform: translateY(-50%);
-    width: 72px;
+    transform: translate(calc(-100% - 12px), -50%);
+    width: 260px;
     height: auto;
-    max-height: 85vh;
+    max-height: 90vh;
     z-index: 50;
-    background: rgba(15, 23, 42, 0.9);
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
     border-radius: 24px;
-    padding: 20px 12px;
+    padding: 20px 14px;
     display: flex;
     flex-direction: column;
     align-items: stretch;
     justify-content: space-between;
     gap: 16px;
     overflow: visible;
-    box-shadow: 0 15px 45px rgba(15, 23, 42, 0.35);
-    transition: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 30px 70px rgba(15, 23, 42, 0.45);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
   }
 
+  /* Invisible 28px hover-trigger strip along the left edge of the viewport */
+  .icon-rail::after {
+    content: '';
+    position: absolute;
+    right: -28px;
+    top: -15vh;
+    width: 28px;
+    height: 130vh;
+    background: transparent;
+    pointer-events: auto;
+  }
+
+  /* Subtle lime-accented edge pill showing where to hover */
   .icon-rail::before {
     content: '';
     position: absolute;
-    left: -12px;
-    top: 0;
-    width: 12px;
-    height: 100%;
-    background: transparent;
-  }
-
-  .icon-rail.work-mode {
-    width: 58px;
-    padding: 14px 8px;
-    border-radius: 16px;
-    max-height: 75vh;
-    opacity: 0.85;
-    background: rgba(7, 11, 20, 0.94);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.35);
+    right: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 48px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.35);
+    border: 1px solid rgba(180, 240, 46, 0.7);
+    transition: opacity 0.2s ease;
   }
 
   .icon-rail:hover,
   .icon-rail:focus-within {
-    width: 260px;
-    max-height: 90vh;
-    padding: 20px 14px;
-    border-radius: 24px;
-    opacity: 1;
-    background: rgba(15, 23, 42, 0.92);
-    backdrop-filter: blur(40px);
-    -webkit-backdrop-filter: blur(40px);
-    box-shadow: 0 30px 70px rgba(15, 23, 42, 0.45);
+    transform: translate(0, -50%);
+  }
+
+  .icon-rail:hover::before,
+  .icon-rail:focus-within::before {
+    opacity: 0;
   }
 
   .rail-brand {
@@ -666,26 +663,15 @@ select {
     cursor: pointer;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     white-space: nowrap;
   }
 
-  .icon-rail:hover .rail-brand,
-  .icon-rail:focus-within .rail-brand {
-    justify-content: flex-start;
+  .rail-brand-mark {
+    display: none;
   }
 
   .rail-brand-full {
-    display: none;
-  }
-
-  .icon-rail:hover .rail-brand-mark,
-  .icon-rail:focus-within .rail-brand-mark {
-    display: none;
-  }
-
-  .icon-rail:hover .rail-brand-full,
-  .icon-rail:focus-within .rail-brand-full {
     display: inline;
   }
 
@@ -717,7 +703,7 @@ select {
     font-family: inherit;
     cursor: pointer;
     white-space: nowrap;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.2s ease;
   }
 
   .rail-icon {
@@ -732,15 +718,7 @@ select {
   .rail-label {
     font-size: 0.875rem;
     font-weight: 600;
-    opacity: 0;
-    transform: translateX(-4px);
-    transition: opacity 0.15s ease, transform 0.15s ease;
-  }
-
-  .icon-rail:hover .rail-label,
-  .icon-rail:focus-within .rail-label {
     opacity: 1;
-    transform: translateX(0);
   }
 
   .rail-btn {
