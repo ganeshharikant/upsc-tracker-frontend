@@ -598,20 +598,29 @@ select {
     top: 16px;
     bottom: 16px;
     width: 64px;
-    z-index: 40;
+    z-index: 50;
     background: var(--text-primary);
     border-radius: 24px;
-    padding: 16px 0;
+    padding: 16px 10px;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     justify-content: space-between;
+    overflow: hidden;
     box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+    transition: width 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease;
+  }
+
+  .icon-rail:hover,
+  .icon-rail:focus-within {
+    width: 244px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28);
   }
 
   .rail-brand {
-    width: 44px;
+    width: 100%;
     height: 44px;
+    padding: 0 12px;
     border: none;
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.08);
@@ -624,34 +633,76 @@ select {
     display: flex;
     align-items: center;
     justify-content: center;
+    white-space: nowrap;
+  }
+
+  .icon-rail:hover .rail-brand,
+  .icon-rail:focus-within .rail-brand {
+    justify-content: flex-start;
+  }
+
+  .rail-brand-full {
+    display: none;
+  }
+
+  .icon-rail:hover .rail-brand-mark,
+  .icon-rail:focus-within .rail-brand-mark {
+    display: none;
+  }
+
+  .icon-rail:hover .rail-brand-full,
+  .icon-rail:focus-within .rail-brand-full {
+    display: inline;
   }
 
   .rail-nav {
     display: flex;
     flex-direction: column;
-    align-items: center;
     gap: 8px;
   }
 
-  .rail-item-wrap {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .rail-btn {
-    width: 44px;
+  .rail-btn,
+  .rail-logout {
+    width: 100%;
     height: 44px;
+    padding: 0 12px;
     border: none;
     border-radius: 12px;
     background: transparent;
-    color: #94a3b8;
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 12px;
+    font-family: inherit;
     cursor: pointer;
+    white-space: nowrap;
     transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .rail-icon {
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .rail-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+
+  .icon-rail:hover .rail-label,
+  .icon-rail:focus-within .rail-label {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .rail-btn {
+    color: #94a3b8;
   }
 
   .rail-btn:hover {
@@ -666,57 +717,12 @@ select {
   }
 
   .rail-logout {
-    width: 44px;
-    height: 44px;
-    border: none;
-    border-radius: 12px;
-    background: transparent;
     color: #fb7185;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease;
   }
 
   .rail-logout:hover:not(:disabled) {
     color: #fda4af;
     background: rgba(244, 63, 94, 0.15);
-  }
-
-  .rail-tooltip {
-    position: absolute;
-    left: 100%;
-    margin-left: 12px;
-    padding: 6px 12px;
-    border-radius: 10px;
-    background: var(--text-primary);
-    color: #ffffff;
-    white-space: nowrap;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
-    pointer-events: none;
-    opacity: 0;
-    transform: translateX(-4px);
-    transition: opacity 0.15s ease, transform 0.15s ease;
-    z-index: 60;
-  }
-
-  .rail-item-wrap:hover .rail-tooltip,
-  .rail-item-wrap:focus-within .rail-tooltip {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  .rail-tooltip-title {
-    font-size: 0.75rem;
-    font-weight: 600;
-    line-height: 1.3;
-  }
-
-  .rail-tooltip-hint {
-    font-size: 0.6875rem;
-    color: #94a3b8;
-    line-height: 1.3;
   }
 }
 

@@ -44,47 +44,47 @@ export function IconRail({ activeView, busy = false, onNavigate, onLogout }: Ico
         onClick={() => onNavigate('home')}
         aria-label="UPSC 200 Home"
       >
-        U<span className="brand-dot">.</span>
+        <span className="rail-brand-mark">
+          U<span className="brand-dot">.</span>
+        </span>
+        <span className="rail-brand-full">
+          UPSC<span className="brand-dot">.</span>200
+        </span>
       </button>
 
       <nav className="rail-nav">
-        {RAIL_ITEMS.map(({ view, label, hint, Icon }) => {
+        {RAIL_ITEMS.map(({ view, label, Icon }) => {
           const isActive = activeView === view
           return (
-            <div key={view} className="rail-item-wrap">
-              <button
-                type="button"
-                className={`rail-btn ${isActive ? 'active' : ''}`}
-                aria-label={label}
-                aria-current={isActive ? 'page' : undefined}
-                onClick={() => onNavigate(view)}
-              >
+            <button
+              key={view}
+              type="button"
+              className={`rail-btn ${isActive ? 'active' : ''}`}
+              aria-label={label}
+              aria-current={isActive ? 'page' : undefined}
+              onClick={() => onNavigate(view)}
+            >
+              <span className="rail-icon">
                 <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
-              </button>
-              <div className="rail-tooltip" role="tooltip">
-                <div className="rail-tooltip-title">{label}</div>
-                <div className="rail-tooltip-hint">{hint}</div>
-              </div>
-            </div>
+              </span>
+              <span className="rail-label">{label}</span>
+            </button>
           )
         })}
       </nav>
 
-      <div className="rail-item-wrap">
-        <button
-          type="button"
-          className="rail-logout"
-          aria-label="Log out"
-          disabled={busy}
-          onClick={onLogout}
-        >
+      <button
+        type="button"
+        className="rail-logout"
+        aria-label="Log out"
+        disabled={busy}
+        onClick={onLogout}
+      >
+        <span className="rail-icon">
           <LogOut size={20} strokeWidth={1.75} aria-hidden="true" />
-        </button>
-        <div className="rail-tooltip" role="tooltip">
-          <div className="rail-tooltip-title">Log out</div>
-          <div className="rail-tooltip-hint">End current session</div>
-        </div>
-      </div>
+        </span>
+        <span className="rail-label">Log out</span>
+      </button>
     </aside>
   )
 }
