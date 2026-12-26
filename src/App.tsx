@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { BottomNav, type AppView } from './components/BottomNav'
+import { IconRail } from './components/IconRail'
 import { Navbar } from './components/Navbar'
 import { ActivityPage } from './pages/ActivityPage'
 import { AuthPage, type AuthTab } from './pages/AuthPage'
@@ -143,15 +144,17 @@ export function App() {
   }
 
   return (
-    <div className="page-wrap">
-      <Navbar
-        apiHealthy={apiHealthy}
-        signedIn={Boolean(user)}
-        activeView={view}
-        busy={busy}
-        onNavigate={navigateView}
-        onLogout={handleLogout}
-      />
+    <div className={`page-wrap ${user ? 'signed-in' : ''}`}>
+      {user && (
+        <IconRail
+          activeView={view}
+          busy={busy}
+          onNavigate={navigateView}
+          onLogout={handleLogout}
+        />
+      )}
+
+      <Navbar apiHealthy={apiHealthy} />
 
       <main className="main-content">
         {checkingSession ? (
