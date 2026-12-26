@@ -20,7 +20,7 @@ function formatDuration(totalSeconds: number): string {
   return [hrs, mins, secs].map((v) => String(v).padStart(2, '0')).join(':')
 }
 
-export function TimerPage() {
+export function TimerPage({ initialMode = 'study' }: { initialMode?: 'study' | 'test' }) {
   const [slot, setSlot] = useState<SlotSession | null>(null)
   const [subjects, setSubjects] = useState<StudySubject[]>([])
   const [loading, setLoading] = useState(true)
@@ -28,7 +28,7 @@ export function TimerPage() {
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
 
-  const [mode, setMode] = useState<'study' | 'test'>('study')
+  const [mode, setMode] = useState<'study' | 'test'>(initialMode)
   const [selectedSubjectId, setSelectedSubjectId] = useState<number>(0)
   const [studyMinutes, setStudyMinutes] = useState<number>(60)
   const [testTitle, setTestTitle] = useState('')

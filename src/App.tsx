@@ -52,6 +52,7 @@ export function App() {
   const [authTab, setAuthTab] = useState<AuthTab>(() =>
     parseAuthTabFromPath(window.location.pathname),
   )
+  const [timerMode, setTimerMode] = useState<'study' | 'test'>('study')
   const [busy, setBusy] = useState(false)
 
   const navigateView = useCallback((nextView: AppView, replace = false) => {
@@ -167,13 +168,16 @@ export function App() {
           <HomePage
             user={user}
             challenge={challenge}
-            onOpenTimer={() => navigateView('timer')}
+            onOpenTimer={(mode) => {
+              setTimerMode(mode)
+              navigateView('timer')
+            }}
             onOpenSubjects={() => navigateView('subjects')}
             onOpenActivity={() => navigateView('activity')}
             onOpenRanking={() => navigateView('ranking')}
           />
         ) : view === 'timer' ? (
-          <TimerPage />
+          <TimerPage initialMode={timerMode} />
         ) : view === 'tests' ? (
           <TestsPage onOpenTimer={() => navigateView('timer')} />
         ) : view === 'activity' ? (
