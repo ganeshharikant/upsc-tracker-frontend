@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { BottomNav, type AppView } from './components/BottomNav'
 import { Navbar } from './components/Navbar'
 import { ActivityPage } from './pages/ActivityPage'
-import { AuthPage } from './pages/AuthPage'
+import { AuthPage, type AuthTab } from './pages/AuthPage'
 import { HomePage } from './pages/HomePage'
 import { ProfilePage } from './pages/ProfilePage'
 import { RankingPage } from './pages/RankingPage'
@@ -18,13 +18,78 @@ import {
   type UserProfile,
 } from './services/api'
 
+const VIEW_PATHS: Record<AppView, string> = {
+  home: '/home',
+  timer: '/timer',
+  subjects: '/subjects',
+  tests: '/tests',
+  activity: '/activity',
+  ranking: '/ranking',
+  profile: '/profile',
+}
+
+function parseViewFromPath(pathname: string): AppView | null {
+  const clean = pathname.replace(/\/+$/, '') || '/'
+  for (const [view, path] of Object.entries(VIEW_PATHS) as Array<[AppView, string]>) {
+    if (clean === path) return view
+  }
+  return null
+}
+
+function parseAuthTabFromPath(pathname: string): AuthTab {
+  const clean = pathname.replace(/\/+$/, '') || '/'
+  return clean === '/login' ? 'login' : 'register'
+}
+
 export function App() {
   const [apiHealthy, setApiHealthy] = useState<boolean | null>(null)
   const [user, setUser] = useState<UserProfile | null>(null)
   const [challenge, setChallenge] = useState<ChallengeSummary | null>(null)
   const [checkingSession, setCheckingSession] = useState(true)
-  const [view, setView] = useState<AppView>('home')
+  const [view, setView] = useState<AppView>(
+    () => parseViewFromPath(window.location.pathname) ?? 'home',
+  )
+  const [authTab, setAuthTab] = useState<AuthTab>(() =>
+    parseAuthTabFromPath(window.location.pathname),
+  )
   const [busy, setBusy] = useState(false)
+
+  const navigateView = useCallback((nextView: AppView, replace = false) => {
+    setView(nextView)
+    const targetPath = VIEW_PATHS[nextView]
+    if (window.location.pathname !== targetPath) {
+      if (replace) {
+        window.history.replaceState(null, '', targetPath)
+      } else {
+        window.history.pushState(null, '', targetPath)
+      }
+    }
+  }, [])
+
+  const navigateAuth = useCallback((tab: AuthTab, replace = false) => {
+    setAuthTab(tab)
+    const targetPath = tab === 'login' ? '/login' : '/signup'
+    if (window.location.pathname !== targetPath) {
+      if (replace) {
+        window.history.replaceState(null, '', targetPath)
+      } else {
+        window.history.pushState(null, '', targetPath)
+      }
+    }
+  }, [])
+
+  useEffect(() => {
+    const onPopState = () => {
+      const matchedView = parseViewFromPath(window.location.pathname)
+      if (matchedView) {
+        setView(matchedView)
+      } else {
+        setAuthTab(parseAuthTabFromPath(window.location.pathname))
+      }
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
 
   useEffect(() => {
     checkHealth()
@@ -34,6 +99,8 @@ export function App() {
     fetchMe()
       .then(async (profile) => {
         setUser(profile)
+        const matched = parseViewFromPath(window.location.pathname)
+        navigateView(matched ?? 'home', true)
         try {
           setChallenge(await fetchCurrentChallenge())
         } catch {
@@ -42,15 +109,19 @@ export function App() {
       })
       .catch(() => {
         setUser(null)
+        const clean = window.location.pathname.replace(/\/+$/, '') || '/'
+        if (clean !== '/login' && clean !== '/signup') {
+          navigateAuth('register', true)
+        }
       })
       .finally(() => {
         setCheckingSession(false)
       })
-  }, [])
+  }, [navigateAuth, navigateView])
 
   async function handleAuthenticated(loggedIn: UserProfile) {
     setUser(loggedIn)
-    setView('home')
+    navigateView('home')
     try {
       setChallenge(await fetchCurrentChallenge())
     } catch {
@@ -65,7 +136,7 @@ export function App() {
     } finally {
       setUser(null)
       setChallenge(null)
-      setView('home')
+      navigateAuth('login')
       setBusy(false)
     }
   }
@@ -80,18 +151,22 @@ export function App() {
             <p className="card-subtitle">Checking session...</p>
           </section>
         ) : !user ? (
-          <AuthPage onAuthenticated={handleAuthenticated} />
+          <AuthPage
+            authTab={authTab}
+            onTabChange={(tab) => navigateAuth(tab)}
+            onAuthenticated={handleAuthenticated}
+          />
         ) : view === 'home' ? (
           <HomePage
             user={user}
             challenge={challenge}
-            onOpenTimer={() => setView('timer')}
-            onOpenSubjects={() => setView('subjects')}
+            onOpenTimer={() => navigateView('timer')}
+            onOpenSubjects={() => navigateView('subjects')}
           />
         ) : view === 'timer' ? (
           <TimerPage />
         ) : view === 'tests' ? (
-          <TestsPage onOpenTimer={() => setView('timer')} />
+          <TestsPage onOpenTimer={() => navigateView('timer')} />
         ) : view === 'activity' ? (
           <ActivityPage />
         ) : view === 'ranking' ? (
@@ -103,13 +178,13 @@ export function App() {
             user={user}
             busy={busy}
             onUserUpdated={setUser}
-            onOpenSubjects={() => setView('subjects')}
+            onOpenSubjects={() => navigateView('subjects')}
             onLogout={handleLogout}
           />
         )}
       </main>
 
-      {user && <BottomNav view={view} onSelectView={setView} />}
+      {user && <BottomNav view={view} onSelectView={navigateView} />}
     </div>
   )
 }

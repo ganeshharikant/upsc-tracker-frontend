@@ -1,9 +1,11 @@
 import { useState, type FormEvent } from 'react'
 import { loginUser, registerUser, type UserProfile } from '../services/api'
 
-type AuthTab = 'login' | 'register'
+export type AuthTab = 'login' | 'register'
 
 interface AuthPageProps {
+  authTab: AuthTab
+  onTabChange: (tab: AuthTab) => void
   onAuthenticated: (user: UserProfile) => void
 }
 
@@ -21,11 +23,19 @@ function CheckIcon() {
   )
 }
 
-export function AuthPage({ onAuthenticated }: AuthPageProps) {
-  const [authTab, setAuthTab] = useState<AuthTab>('register')
+export function AuthPage({
+  authTab,
+  onTabChange,
+  onAuthenticated,
+}: AuthPageProps) {
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+
+  function switchTab(next: AuthTab) {
+    setError(null)
+    onTabChange(next)
+  }
 
   const [loginUsername, setLoginUsername] = useState('')
   const [loginPassword, setLoginPassword] = useState('')
@@ -67,7 +77,7 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
         invitation_code: regInvite,
       })
       setNotice('Account created. Sign in with your username and password.')
-      setAuthTab('login')
+      onTabChange('login')
       setLoginUsername(regUsername)
       setRegPassword('')
       setRegInvite('')
@@ -106,10 +116,7 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
           role="tab"
           aria-selected={authTab === 'login'}
           className={`segmented-tab ${authTab === 'login' ? 'active' : ''}`}
-          onClick={() => {
-            setAuthTab('login')
-            setError(null)
-          }}
+          onClick={() => switchTab('login')}
         >
           Sign in
         </button>
@@ -118,10 +125,7 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
           role="tab"
           aria-selected={authTab === 'register'}
           className={`segmented-tab ${authTab === 'register' ? 'active' : ''}`}
-          onClick={() => {
-            setAuthTab('register')
-            setError(null)
-          }}
+          onClick={() => switchTab('register')}
         >
           Sign up
         </button>
