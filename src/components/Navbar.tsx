@@ -76,6 +76,13 @@ export function Navbar({
                 </svg>
               </button>
             )}
+            <img
+              src="/images/timer.png"
+              alt=""
+              className="brand-icon"
+              width={28}
+              height={28}
+            />
             <h1 className="brand-logo">
               UPSC<span className="brand-dot">.</span>200
             </h1>

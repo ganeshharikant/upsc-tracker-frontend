@@ -196,13 +196,24 @@ export function TimerPage({ initialMode = 'study' }: { initialMode?: 'study' | '
 
   return (
     <section className="auth-card">
-      <div className="card-header">
-        <h2 className="card-title">{slot ? 'Active Slot' : 'Start a Slot'}</h2>
-        <p className="card-subtitle">
-          {slot
-            ? `${slot.slot_type === 'study' ? slot.subject_name || 'Study' : slot.title || 'Mock Test'} — ${slot.status}`
-            : 'Choose a study slot (up to 2 hours) or a test slot.'}
-        </p>
+      <div className="card-header page-header-with-art">
+        <div>
+          <h2 className="card-title">{slot ? 'Active Slot' : 'Start a Slot'}</h2>
+          <p className="card-subtitle">
+            {slot
+              ? `${slot.slot_type === 'study' ? slot.subject_name || 'Study' : slot.title || 'Mock Test'} — ${slot.status}`
+              : 'Choose a study slot (up to 2 hours) or a test slot.'}
+          </p>
+        </div>
+        <img
+          src={
+            (slot ? slot.slot_type : mode) === 'test'
+              ? '/images/test.png'
+              : '/images/study_timer.png'
+          }
+          alt=""
+          className="header-art"
+        />
       </div>
 
       {error && (

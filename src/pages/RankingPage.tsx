@@ -31,13 +31,16 @@ export function RankingPage() {
 
   return (
     <section className="auth-card">
-      <div className="card-header">
-        <h2 className="card-title">Weekly Ranking</h2>
-        <p className="card-subtitle">
-          {leaderboard
-            ? `Week: ${leaderboard.week_start} → ${leaderboard.week_end} (IST)`
-            : 'Monday–Sunday IST leaderboard'}
-        </p>
+      <div className="card-header page-header-with-art">
+        <div>
+          <h2 className="card-title">Weekly Ranking</h2>
+          <p className="card-subtitle">
+            {leaderboard
+              ? `Week: ${leaderboard.week_start} → ${leaderboard.week_end} (IST)`
+              : 'Monday–Sunday IST leaderboard'}
+          </p>
+        </div>
+        <img src="/images/weekly_rankings.png" alt="Weekly ranking podium" className="header-art" />
       </div>
 
       {error && (

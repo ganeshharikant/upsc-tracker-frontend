@@ -101,6 +101,11 @@ export function HomePage({
               </h2>
               <p className="card-subtitle">{progress.dayLabel}</p>
             </div>
+            <img
+              src="/images/study_timer.png"
+              alt="Study desk lamp and timer"
+              className="hero-illustration"
+            />
           </div>
 
           {progress.started ? (
@@ -146,11 +151,13 @@ export function HomePage({
 
           <div className="action-grid">
             <button type="button" className="action-card primary" onClick={() => onOpenTimer('study')}>
+              <img src="/images/timer.png" alt="" className="action-icon" />
               <span className="action-title">Start Study Slot</span>
               <span className="action-sub">Track subject study (max 2h)</span>
             </button>
 
             <button type="button" className="action-card lime" onClick={() => onOpenTimer('test')}>
+              <img src="/images/test.png" alt="" className="action-icon" />
               <span className="action-title">Start Mock Test</span>
               <span className="action-sub">Timed test &amp; attempt count</span>
             </button>

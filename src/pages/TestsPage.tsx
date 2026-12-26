@@ -78,9 +78,12 @@ export function TestsPage({ onOpenTimer }: { onOpenTimer: () => void }) {
 
   return (
     <section className="auth-card">
-      <div className="card-header">
-        <h2 className="card-title">Tests & Mock Analysis</h2>
-        <p className="card-subtitle">Submit one-time analysis after completing a test slot.</p>
+      <div className="card-header page-header-with-art">
+        <div>
+          <h2 className="card-title">Tests & Mock Analysis</h2>
+          <p className="card-subtitle">Submit one-time analysis after completing a test slot.</p>
+        </div>
+        <img src="/images/test.png" alt="Test analysis checklist" className="header-art" />
       </div>
 
       {error && (
