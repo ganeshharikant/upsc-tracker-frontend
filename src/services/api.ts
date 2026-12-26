@@ -17,6 +17,14 @@ export interface ChallengeSummary {
   timezone: string
 }
 
+export interface StudySubject {
+  id: number
+  user_id: number
+  name: string
+  created_at: string
+  updated_at: string
+}
+
 interface ApiErrorPayload {
   error?: {
     code?: string
@@ -111,4 +119,34 @@ export async function uploadMyAvatar(file: File): Promise<{ avatar_url: string; 
     body: form,
   })
   return parseResponse<{ avatar_url: string; content_type: string }>(res)
+}
+
+export async function listSubjects(): Promise<StudySubject[]> {
+  const res = await fetch(apiUrl('/api/v1/subjects'), {
+    credentials: 'include',
+  })
+  const data = await parseResponse<{ subjects: StudySubject[] }>(res)
+  return data.subjects
+}
+
+export async function createSubject(name: string): Promise<StudySubject> {
+  const res = await fetch(apiUrl('/api/v1/subjects'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    body: JSON.stringify({ name }),
+  })
+  const data = await parseResponse<{ subject: StudySubject }>(res)
+  return data.subject
+}
+
+export async function renameSubject(id: number, name: string): Promise<StudySubject> {
+  const res = await fetch(apiUrl(`/api/v1/subjects/${id}`), {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    body: JSON.stringify({ name }),
+  })
+  const data = await parseResponse<{ subject: StudySubject }>(res)
+  return data.subject
 }
