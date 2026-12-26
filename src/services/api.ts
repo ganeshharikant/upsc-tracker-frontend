@@ -235,3 +235,179 @@ export async function stopSlot(id: number, questionsAttempted?: number): Promise
   const data = await parseResponse<{ slot: SlotSession }>(res)
   return data.slot
 }
+
+export interface TestAnalysis {
+  slot_id: number
+  total_questions: number | null
+  correct_count: number | null
+  incorrect_count: number | null
+  unattempted_count: number | null
+  marks_obtained: number | null
+  mistake_categories: string[]
+  notes: string | null
+  submitted_at: string
+}
+
+export interface TestSlotItem {
+  slot_id: number
+  title: string | null
+  status: string
+  started_at: string
+  ended_at: string | null
+  active_seconds: number
+  questions_attempted: number | null
+  analysis: TestAnalysis | null
+}
+
+export interface ParticipantRef {
+  id: number
+  username: string
+}
+
+export interface DailyReport {
+  date: string
+  user_id: number
+  username: string
+  study_seconds: number
+  test_seconds: number
+  total_seconds: number
+  slots: Array<{
+    id: number
+    slot_type: 'study' | 'test'
+    subject_name: string | null
+    title: string | null
+    status: string
+    started_at: string
+    ended_at: string | null
+    active_seconds: number
+    questions_attempted: number | null
+  }>
+  participants: ParticipantRef[]
+}
+
+export interface PeriodReport {
+  period_start: string
+  period_end: string
+  study_seconds: number
+  test_seconds: number
+  total_seconds: number
+  subjects: Array<{
+    subject_name: string
+    study_seconds: number
+    slot_count: number
+  }>
+}
+
+export interface HeatmapReport {
+  user_id: number
+  username: string
+  days: Array<{
+    date: string
+    study_seconds: number
+    test_seconds: number
+    total_seconds: number
+  }>
+  participants: ParticipantRef[]
+}
+
+export interface LeaderboardEntry {
+  rank: number
+  user_id: number
+  username: string
+  study_seconds: number
+  study_slots_count: number
+}
+
+export interface WeeklyLeaderboard {
+  week_start: string
+  week_end: string
+  sort_by: 'hours' | 'slots'
+  entries: LeaderboardEntry[]
+}
+
+export interface WeekRecord {
+  week_label: string
+  week_start: string
+  week_end: string
+  entries: LeaderboardEntry[]
+}
+
+export async function listTests(): Promise<TestSlotItem[]> {
+  const res = await fetch(apiUrl('/api/v1/tests'), { credentials: 'include' })
+  const data = await parseResponse<{ tests: TestSlotItem[] }>(res)
+  return data.tests
+}
+
+export async function submitTestAnalysis(
+  slotId: number,
+  payload: {
+    total_questions?: number
+    correct_count?: number
+    incorrect_count?: number
+    unattempted_count?: number
+    marks_obtained?: number
+    mistake_categories: string[]
+    notes?: string
+  },
+): Promise<TestAnalysis> {
+  const res = await fetch(apiUrl(`/api/v1/slots/${slotId}/analysis`), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    body: JSON.stringify(payload),
+  })
+  const data = await parseResponse<{ analysis: TestAnalysis }>(res)
+  return data.analysis
+}
+
+export async function fetchDailyReport(params?: {
+  date?: string
+  userId?: number
+}): Promise<DailyReport> {
+  const q = new URLSearchParams()
+  if (params?.date) q.set('date', params.date)
+  if (params?.userId) q.set('user_id', String(params.userId))
+  const suffix = q.toString() ? `?${q.toString()}` : ''
+  const res = await fetch(apiUrl(`/api/v1/reports/daily${suffix}`), {
+    credentials: 'include',
+  })
+  const data = await parseResponse<{ report: DailyReport }>(res)
+  return data.report
+}
+
+export async function fetchWeeklyReport(): Promise<PeriodReport> {
+  const res = await fetch(apiUrl('/api/v1/reports/weekly'), { credentials: 'include' })
+  const data = await parseResponse<{ report: PeriodReport }>(res)
+  return data.report
+}
+
+export async function fetchMonthlyReport(): Promise<PeriodReport> {
+  const res = await fetch(apiUrl('/api/v1/reports/monthly'), { credentials: 'include' })
+  const data = await parseResponse<{ report: PeriodReport }>(res)
+  return data.report
+}
+
+export async function fetchHeatmap(userId?: number): Promise<HeatmapReport> {
+  const suffix = userId ? `?user_id=${userId}` : ''
+  const res = await fetch(apiUrl(`/api/v1/reports/heatmap${suffix}`), {
+    credentials: 'include',
+  })
+  const data = await parseResponse<{ heatmap: HeatmapReport }>(res)
+  return data.heatmap
+}
+
+export async function fetchWeeklyLeaderboard(sort: 'hours' | 'slots'): Promise<WeeklyLeaderboard> {
+  const res = await fetch(apiUrl(`/api/v1/rankings/weekly?sort=${sort}`), {
+    credentials: 'include',
+  })
+  const data = await parseResponse<{ leaderboard: WeeklyLeaderboard }>(res)
+  return data.leaderboard
+}
+
+export async function fetchWeeklyHistory(sort: 'hours' | 'slots'): Promise<WeekRecord[]> {
+  const res = await fetch(apiUrl(`/api/v1/rankings/history?sort=${sort}`), {
+    credentials: 'include',
+  })
+  const data = await parseResponse<{ weeks: WeekRecord[] }>(res)
+  return data.weeks
+}

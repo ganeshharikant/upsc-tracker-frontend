@@ -5,10 +5,17 @@ interface ProfilePageProps {
   user: UserProfile
   busy: boolean
   onUserUpdated: (user: UserProfile) => void
+  onOpenSubjects: () => void
   onLogout: () => void
 }
 
-export function ProfilePage({ user, busy, onUserUpdated, onLogout }: ProfilePageProps) {
+export function ProfilePage({
+  user,
+  busy,
+  onUserUpdated,
+  onOpenSubjects,
+  onLogout,
+}: ProfilePageProps) {
   const [uploading, setUploading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
@@ -85,6 +92,15 @@ export function ProfilePage({ user, busy, onUserUpdated, onLogout }: ProfilePage
             disabled={busy || uploading}
           />
         </div>
+
+        <button
+          className="btn-secondary"
+          type="button"
+          onClick={onOpenSubjects}
+          disabled={busy || uploading}
+        >
+          Manage Subjects
+        </button>
 
         <button
           className="btn-secondary"

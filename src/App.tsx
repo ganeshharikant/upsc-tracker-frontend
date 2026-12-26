@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
 import { BottomNav, type AppView } from './components/BottomNav'
 import { Navbar } from './components/Navbar'
+import { ActivityPage } from './pages/ActivityPage'
 import { AuthPage } from './pages/AuthPage'
 import { HomePage } from './pages/HomePage'
 import { ProfilePage } from './pages/ProfilePage'
+import { RankingPage } from './pages/RankingPage'
 import { SubjectsPage } from './pages/SubjectsPage'
+import { TestsPage } from './pages/TestsPage'
 import { TimerPage } from './pages/TimerPage'
 import {
   checkHealth,
@@ -79,9 +82,20 @@ export function App() {
         ) : !user ? (
           <AuthPage onAuthenticated={handleAuthenticated} />
         ) : view === 'home' ? (
-          <HomePage user={user} challenge={challenge} />
+          <HomePage
+            user={user}
+            challenge={challenge}
+            onOpenTimer={() => setView('timer')}
+            onOpenSubjects={() => setView('subjects')}
+          />
         ) : view === 'timer' ? (
           <TimerPage />
+        ) : view === 'tests' ? (
+          <TestsPage onOpenTimer={() => setView('timer')} />
+        ) : view === 'activity' ? (
+          <ActivityPage />
+        ) : view === 'ranking' ? (
+          <RankingPage />
         ) : view === 'subjects' ? (
           <SubjectsPage />
         ) : (
@@ -89,14 +103,13 @@ export function App() {
             user={user}
             busy={busy}
             onUserUpdated={setUser}
+            onOpenSubjects={() => setView('subjects')}
             onLogout={handleLogout}
           />
         )}
       </main>
 
-      {user && (
-        <BottomNav view={view} busy={busy} onSelectView={setView} onLogout={handleLogout} />
-      )}
+      {user && <BottomNav view={view} onSelectView={setView} />}
     </div>
   )
 }

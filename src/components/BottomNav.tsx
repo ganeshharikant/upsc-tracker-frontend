@@ -1,45 +1,47 @@
-export type AppView = 'home' | 'timer' | 'subjects' | 'profile'
+export type AppView = 'home' | 'tests' | 'activity' | 'ranking' | 'profile' | 'timer' | 'subjects'
 
 interface BottomNavProps {
   view: AppView
-  busy: boolean
   onSelectView: (view: AppView) => void
-  onLogout: () => void
 }
 
-export function BottomNav({ view, busy, onSelectView, onLogout }: BottomNavProps) {
+export function BottomNav({ view, onSelectView }: BottomNavProps) {
   return (
     <nav className="bottom-nav bottom-nav-5" aria-label="Primary navigation">
       <button
         type="button"
-        className={`nav-btn ${view === 'home' ? 'active' : ''}`}
+        className={`nav-btn ${view === 'home' || view === 'timer' ? 'active' : ''}`}
         onClick={() => onSelectView('home')}
       >
         Home
       </button>
       <button
         type="button"
-        className={`nav-btn ${view === 'timer' ? 'active' : ''}`}
-        onClick={() => onSelectView('timer')}
+        className={`nav-btn ${view === 'tests' ? 'active' : ''}`}
+        onClick={() => onSelectView('tests')}
       >
-        Timer
+        Tests
       </button>
       <button
         type="button"
-        className={`nav-btn ${view === 'subjects' ? 'active' : ''}`}
-        onClick={() => onSelectView('subjects')}
+        className={`nav-btn ${view === 'activity' ? 'active' : ''}`}
+        onClick={() => onSelectView('activity')}
       >
-        Subjects
+        Activity
       </button>
       <button
         type="button"
-        className={`nav-btn ${view === 'profile' ? 'active' : ''}`}
+        className={`nav-btn ${view === 'ranking' ? 'active' : ''}`}
+        onClick={() => onSelectView('ranking')}
+      >
+        Ranking
+      </button>
+      <button
+        type="button"
+        className={`nav-btn ${view === 'profile' || view === 'subjects' ? 'active' : ''}`}
         onClick={() => onSelectView('profile')}
       >
         Profile
-      </button>
-      <button type="button" className="nav-btn" onClick={onLogout} disabled={busy}>
-        Log out
       </button>
     </nav>
   )

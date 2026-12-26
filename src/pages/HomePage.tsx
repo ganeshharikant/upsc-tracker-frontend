@@ -1,33 +1,57 @@
-import type { ChallengeSummary, UserProfile } from '../services/api'
+import { useEffect, useState } from 'react'
+import { fetchDailyReport, type ChallengeSummary, type DailyReport, type UserProfile } from '../services/api'
 
 interface HomePageProps {
   user: UserProfile
   challenge: ChallengeSummary | null
+  onOpenTimer: () => void
+  onOpenSubjects: () => void
 }
 
-export function HomePage({ user, challenge }: HomePageProps) {
+function fmtHours(seconds: number): string {
+  const h = Math.floor(seconds / 3600)
+  const m = Math.floor((seconds % 3600) / 60)
+  return `${h}h ${m}m`
+}
+
+export function HomePage({ user, challenge, onOpenTimer, onOpenSubjects }: HomePageProps) {
+  const [today, setToday] = useState<DailyReport | null>(null)
+
+  useEffect(() => {
+    fetchDailyReport().then(setToday).catch(() => {})
+  }, [])
+
   return (
     <section className="auth-card">
       <div className="card-header">
-        <h2 className="card-title">Welcome, {user.username}</h2>
-        <p className="card-subtitle">You are signed in to the private UPSC challenge.</p>
+        <h2 className="card-title">Good day, {user.username}</h2>
+        <p className="card-subtitle">
+          {challenge
+            ? `${challenge.name} · ${challenge.duration_days} days (${challenge.timezone})`
+            : 'Private UPSC study challenge'}
+        </p>
       </div>
-      {challenge && (
+
+      {today && (
         <div className="meta-list">
           <div>
-            <strong>Challenge:</strong> {challenge.name} ({challenge.duration_days} days)
+            <strong>Today ({today.date}):</strong> {fmtHours(today.total_seconds)} total
           </div>
-          <div>
-            <strong>Participant limit:</strong> {challenge.participant_limit} aspirants
-          </div>
-          <div>
-            <strong>Timezone:</strong> {challenge.timezone}
+          <div className="card-subtitle">
+            Study: {fmtHours(today.study_seconds)} · Test: {fmtHours(today.test_seconds)} · Slots:{' '}
+            {today.slots.length}
           </div>
         </div>
       )}
-      <p className="card-subtitle">
-        Study slots, test slots, daily reports, and weekly rankings will appear here next.
-      </p>
+
+      <div className="auth-form">
+        <button type="button" className="btn-primary" onClick={onOpenTimer}>
+          Start Study or Test Slot
+        </button>
+        <button type="button" className="btn-secondary" onClick={onOpenSubjects}>
+          Manage Subjects
+        </button>
+      </div>
     </section>
   )
 }
