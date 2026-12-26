@@ -36,8 +36,13 @@ const RAIL_ITEMS: RailItem[] = [
 ]
 
 export function IconRail({ activeView, busy = false, onNavigate, onLogout }: IconRailProps) {
+  const isWorkMode = activeView === 'timer'
+
   return (
-    <aside className="icon-rail" aria-label="Primary navigation">
+    <aside
+      className={`icon-rail ${isWorkMode ? 'work-mode' : ''}`}
+      aria-label="Primary navigation"
+    >
       <button
         type="button"
         className="rail-brand"
