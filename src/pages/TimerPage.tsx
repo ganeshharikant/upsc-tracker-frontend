@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import { SandglassTimer } from '../components/SandglassTimer'
 import {
   apiUrl,
   getActiveSlot,
@@ -230,6 +231,14 @@ export function TimerPage({ initialMode = 'study' }: { initialMode?: 'study' | '
       {slot ? (
         <div className="auth-form">
           <div className="timer-display">
+            <SandglassTimer
+              progress={
+                slot.max_duration_seconds > 0
+                  ? displayActive / slot.max_duration_seconds
+                  : 0
+              }
+              status={slot.status === 'running' ? 'running' : 'paused'}
+            />
             <div className="timer-clock">{formatDuration(displayActive)}</div>
             <div className="card-subtitle">
               Limit: {formatDuration(slot.max_duration_seconds)} · Remaining:{' '}

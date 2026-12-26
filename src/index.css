@@ -1034,3 +1034,27 @@ select {
   border: 1px solid var(--border-subtle);
   flex-shrink: 0;
 }
+
+/* Sandglass Timer Animation */
+.sandglass-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.sandglass-wrap.is-paused svg {
+  opacity: 0.72;
+}
+
+@keyframes sandFall {
+  from {
+    stroke-dashoffset: 8;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.sand-stream {
+  animation: sandFall 0.45s linear infinite;
+}
