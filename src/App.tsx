@@ -143,7 +143,14 @@ export function App() {
 
   return (
     <div className="page-wrap">
-      <Navbar apiHealthy={apiHealthy} />
+      <Navbar
+        apiHealthy={apiHealthy}
+        signedIn={Boolean(user)}
+        activeView={view}
+        busy={busy}
+        onNavigate={navigateView}
+        onLogout={handleLogout}
+      />
 
       <main className="main-content">
         {checkingSession ? (
@@ -162,6 +169,8 @@ export function App() {
             challenge={challenge}
             onOpenTimer={() => navigateView('timer')}
             onOpenSubjects={() => navigateView('subjects')}
+            onOpenActivity={() => navigateView('activity')}
+            onOpenRanking={() => navigateView('ranking')}
           />
         ) : view === 'timer' ? (
           <TimerPage />
